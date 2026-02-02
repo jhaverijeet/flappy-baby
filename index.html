@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Flappy Baby - Navigate your crying baby through diaper obstacles! A fun arcade game inspired by Flappy Bird.">
+    <title>Flappy Baby - Diaper Dash!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <div class="background-clouds"></div>
+        <div class="header">
+            <h1>🍼 Flappy Baby 🍼</h1>
+            <p class="subtitle">Diaper Dash Edition</p>
+        </div>
+
+        <div class="game-wrapper">
+            <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+            <div id="startScreen" class="overlay">
+                <div class="overlay-content">
+                    <div class="baby-icon">👶</div>
+                    <h2>Ready to Fly?</h2>
+                    <p>Press <span class="key-hint">↑ UP ARROW</span> to flap!</p>
+                    <p class="instruction">🍼 Hop INTO the floating diapers!</p>
+                    <p class="instruction sub">Miss 3 diapers and it's game over!</p>
+                    <button id="startBtn" class="play-btn">
+                        <span>▶</span> PLAY
+                    </button>
+                </div>
+            </div>
+
+            <div id="gameOverScreen" class="overlay hidden">
+                <div class="overlay-content game-over">
+                    <div class="sad-icon">😢</div>
+                    <h2>Game Over!</h2>
+                    <div class="score-display">
+                        <p>Score: <span id="finalScore">0</span></p>
+                        <p class="best-score">Best: <span id="bestScore">0</span></p>
+                    </div>
+                    <button id="restartBtn" class="play-btn restart">
+                        <span>🔄</span> TRY AGAIN
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="score-panel">
+            <div class="current-score">
+                <span class="label">SCORE</span>
+                <span id="scoreDisplay" class="value">0</span>
+            </div>
+            <div class="high-score">
+                <span class="label">BEST</span>
+                <span id="highScoreDisplay" class="value">0</span>
+            </div>
+        </div>
+
+        <div class="controls-hint">
+            <kbd>↑</kbd> Press UP to flap
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

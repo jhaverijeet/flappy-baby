@@ -1,0 +1,409 @@
+/* ===== CSS Variables & Design System ===== */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --sky-gradient: linear-gradient(180deg, #87CEEB 0%, #98D8E8 30%, #B8E6F0 60%, #E0F4F8 100%);
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --shadow-strong: 0 15px 35px rgba(0, 0, 0, 0.2);
+    --text-dark: #2d3748;
+    --text-light: #ffffff;
+    --accent-pink: #ff6b9d;
+    --accent-blue: #4ecdc4;
+    --accent-yellow: #ffe66d;
+    --font-main: 'Fredoka', sans-serif;
+}
+
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--sky-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ===== Animated Background ===== */
+.background-clouds {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.background-clouds::before,
+.background-clouds::after {
+    content: '☁️';
+    position: absolute;
+    font-size: 4rem;
+    animation: float-clouds 20s linear infinite;
+    opacity: 0.6;
+}
+
+.background-clouds::before {
+    top: 10%;
+    animation-delay: 0s;
+}
+
+.background-clouds::after {
+    top: 40%;
+    font-size: 3rem;
+    animation-delay: -10s;
+    animation-duration: 25s;
+}
+
+@keyframes float-clouds {
+    from {
+        left: -10%;
+    }
+
+    to {
+        left: 110%;
+    }
+}
+
+/* ===== Game Container ===== */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    z-index: 1;
+    padding: 1rem;
+}
+
+/* ===== Header ===== */
+.header {
+    text-align: center;
+    animation: bounce-in 0.8s ease-out;
+}
+
+.header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: var(--secondary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.15));
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--accent-pink);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 0.3rem;
+}
+
+@keyframes bounce-in {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    70% {
+        transform: scale(0.9);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===== Game Wrapper ===== */
+.game-wrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.5),
+        var(--shadow-strong),
+        0 0 60px rgba(102, 126, 234, 0.3);
+}
+
+#gameCanvas {
+    display: block;
+    background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 100%);
+}
+
+/* ===== Overlays ===== */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.overlay-content {
+    text-align: center;
+    color: var(--text-light);
+    padding: 2rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-soft);
+    animation: slide-up 0.5s ease-out;
+    max-width: 320px;
+}
+
+@keyframes slide-up {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.baby-icon,
+.sad-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.overlay-content h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.overlay-content p {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+.key-hint {
+    display: inline-block;
+    background: var(--accent-yellow);
+    color: var(--text-dark);
+    padding: 0.3rem 0.8rem;
+    border-radius: 8px;
+    font-weight: 700;
+    box-shadow: 0 3px 0 #d4a823;
+}
+
+.instruction {
+    font-size: 0.95rem !important;
+    opacity: 0.85 !important;
+    margin-top: 0.5rem !important;
+}
+
+.instruction.sub {
+    font-size: 0.85rem !important;
+    opacity: 0.6 !important;
+    margin-top: 0.3rem !important;
+}
+
+/* ===== Buttons ===== */
+.play-btn {
+    margin-top: 1.5rem;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-main);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-light);
+    background: var(--secondary-gradient);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow:
+        0 6px 0 #c94b5a,
+        0 8px 20px rgba(245, 87, 108, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.play-btn:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 9px 0 #c94b5a,
+        0 12px 30px rgba(245, 87, 108, 0.5);
+}
+
+.play-btn:active {
+    transform: translateY(2px);
+    box-shadow:
+        0 4px 0 #c94b5a,
+        0 6px 15px rgba(245, 87, 108, 0.4);
+}
+
+.play-btn.restart {
+    background: var(--primary-gradient);
+    box-shadow:
+        0 6px 0 #4a5aa8,
+        0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.play-btn.restart:hover {
+    box-shadow:
+        0 9px 0 #4a5aa8,
+        0 12px 30px rgba(102, 126, 234, 0.5);
+}
+
+/* ===== Score Display ===== */
+.score-display {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem 1.5rem;
+    border-radius: 16px;
+    margin: 1rem 0;
+}
+
+.score-display p {
+    font-size: 1.5rem !important;
+    font-weight: 700;
+}
+
+.best-score {
+    font-size: 1rem !important;
+    color: var(--accent-yellow) !important;
+    opacity: 1 !important;
+}
+
+/* ===== Score Panel ===== */
+.score-panel {
+    display: flex;
+    gap: 2rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 1rem 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+.current-score,
+.high-score {
+    text-align: center;
+}
+
+.score-panel .label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.3rem;
+}
+
+.score-panel .value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-light);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.high-score .value {
+    color: var(--accent-yellow);
+}
+
+/* ===== Controls Hint ===== */
+.controls-hint {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.controls-hint kbd {
+    background: var(--text-light);
+    color: var(--text-dark);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 700;
+    box-shadow: 0 2px 0 #ccc;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 450px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+    }
+
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+
+    .game-wrapper {
+        width: 95vw;
+        max-width: 400px;
+    }
+
+    .score-panel {
+        padding: 0.8rem 1.5rem;
+        gap: 1.5rem;
+    }
+
+    .score-panel .value {
+        font-size: 1.5rem;
+    }
+}
